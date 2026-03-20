@@ -12,9 +12,16 @@ Fill YOUR_API_KEY in [claude_envs.txt](./claude_envs.txt).
 
 Add these envs to .bashrc or .zshrc
 
+If user is using a WSL, add following to [claude_envs.txt](./claude_envs.txt)
+```bash
+# Workaround for Claude Code WSL2 slow input (prevents repeated powershell.exe spawning)
+# See: https://github.com/anthropics/claude-code/issues/29672
+export USERPROFILE="$(wslpath -w ~)"
+```
+
 ## Create a settings.json
 
-```
+```bash
 mkdir -p $HOME/.claude
 
 echo '{
